@@ -1,8 +1,7 @@
-[gd_scene load_steps=38 format=3 uid="uid://cv361fw2exk2w"]
+[gd_scene load_steps=37 format=3 uid="uid://cv361fw2exk2w"]
 
 [ext_resource type="Script" uid="uid://blo52ui7ck4ic" path="res://Combine/GameSetup.gd" id="1_vnjsm"]
 [ext_resource type="Script" uid="uid://bt4a18t8ow547" path="res://Grid/BackgroundController.gd" id="1_wcbfl"]
-[ext_resource type="Script" uid="uid://bgs4b1xeg2vmw" path="res://Utilities/ShakeEffect.gd" id="2_6hbfs"]
 [ext_resource type="PackedScene" uid="uid://btfee1ac85fhy" path="res://ui.tscn" id="2_fqw1m"]
 [ext_resource type="Script" uid="uid://dtwnnlgx2k6ly" path="res://Utilities/WinText.gd" id="3_7byba"]
 [ext_resource type="PackedScene" uid="uid://ba5nbu03yyvk5" path="res://Combine/BackgroundCircle.tscn" id="3_tcpmg"]
@@ -22,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://b1o4f0dueeprw" path="res://Sounds/plugged_in_sfx.wav" id="24_gjfml"]
 [ext_resource type="AudioStream" uid="uid://dhe1ff6mhfkx2" path="res://Sounds/machine_activate_sfx.wav" id="25_4g00q"]
 [ext_resource type="AudioStream" uid="uid://bqfp2q2petl6h" path="res://Sounds/missing_wire_sfx.wav" id="26_ctwaq"]
+[ext_resource type="Texture2D" uid="uid://d1phljrn3oy87" path="res://Sprites/YouWin.png" id="26_duppl"]
 [ext_resource type="AudioStream" uid="uid://kaaqms8jj2rw" path="res://Sounds/state_change_sfx.wav" id="27_x4fcs"]
 [ext_resource type="AudioStream" uid="uid://dbc2vcj1niv6p" path="res://Sounds/pickup_sfx.wav" id="28_kcxif"]
 [ext_resource type="AudioStream" uid="uid://dd6qq7bb8dwmx" path="res://Sounds/move_sfx.wav" id="29_7543b"]
@@ -96,14 +96,6 @@ item_scene = ExtResource("21_x4fcs")
 visible = true
 collectable = false
 metadata/_custom_type_script = "uid://dfp6jjlu7gw51"
-
-[sub_resource type="RichTextEffect" id="RichTextEffect_cr84u"]
-script = ExtResource("2_6hbfs")
-bounce_height = 4.935
-horizontal_sway = 1.91
-speed = 1.815
-spacing = 1.72
-metadata/_custom_type_script = "uid://bgs4b1xeg2vmw"
 
 [node name="CombinedPlay" type="Node2D"]
 script = ExtResource("1_vnjsm")
@@ -251,28 +243,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Canvas2/UI/ForegroundController"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = -666.0
-offset_right = -5.0
-offset_bottom = -674.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(538.015, 0)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.992157, 0.054902, 0.270588, 1)
-theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-theme_override_constants/outline_size = 59
-theme_override_font_sizes/normal_font_size = 228
-bbcode_enabled = true
-text = "[celebrate]You Win![/celebrate]"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-custom_effects = [SubResource("RichTextEffect_cr84u")]
+[node name="RichTextLabel" type="Sprite2D" parent="Canvas2/UI/ForegroundController"]
+texture_filter = 1
+position = Vector2(714, 48)
+texture = ExtResource("26_duppl")
 script = ExtResource("3_7byba")
+target_position = Vector2(715, 300)

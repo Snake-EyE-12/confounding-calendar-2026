@@ -5,9 +5,9 @@ class_name PlayerController
 @export var board_controller: Node2D
 @export var move_duration: float = 0.15
 
-@export var win_text: RichTextLabel
+@export var win_text: Sprite2D
 
-var grid_position: Vector2i = Vector2i(5, 5)
+var grid_position: Vector2i = Vector2i(7, 1)
 var is_moving: bool = false
 var is_dead: bool = false
 
@@ -54,6 +54,9 @@ func get_collectable(item):
 func restore_state(position: Vector2i, dead: bool, collected_items):
 	grid_position = position
 	is_dead = dead
+	if not dead:
+		$Sprite2D.play("idle")
+		
 	is_moving = false
 	collectables = collected_items.duplicate()
 
@@ -80,7 +83,4 @@ func die():
 	Global.audio_player.play_lose()
 	is_dead = true
 
-	var tween = create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(self, "rotation_degrees", 180.0, 0.3)
-	tween.tween_property(self, "modulate", Color.GRAY, 0.3)
+	$Sprite2D.play("dying")

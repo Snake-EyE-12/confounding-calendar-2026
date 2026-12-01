@@ -1,9 +1,10 @@
-[gd_scene load_steps=21 format=3 uid="uid://btfee1ac85fhy"]
+[gd_scene load_steps=22 format=3 uid="uid://btfee1ac85fhy"]
 
 [ext_resource type="Texture2D" uid="uid://cnw62mhku4o27" path="res://Sprites/BaseUI.png" id="1_n5ude"]
 [ext_resource type="Texture2D" uid="uid://catlthl5rpmvj" path="res://Sprites/Sample.png" id="1_y4yjw"]
 [ext_resource type="Texture2D" uid="uid://ut23fvyw1pbn" path="res://Sprites/slotNo.png" id="3_cxd00"]
 [ext_resource type="Script" uid="uid://xyu5bje8nvjg" path="res://Beaver/plugNode.gd" id="3_gs482"]
+[ext_resource type="Texture2D" uid="uid://cyokxung21nhd" path="res://Sprites/helpText.png" id="3_vkygq"]
 [ext_resource type="Script" uid="uid://baghx372u3g6w" path="res://Beaver/NodeLight.gd" id="4_cxd00"]
 [ext_resource type="Texture2D" uid="uid://cohuml6cas4tn" path="res://Sprites/bulbOff.png" id="5_cxd00"]
 [ext_resource type="Texture2D" uid="uid://bxpch73r506yh" path="res://Sprites/plugWhite.png" id="5_waa4j"]
@@ -65,83 +66,16 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -115.0
-offset_top = 53.0
-offset_right = 168.0
-offset_bottom = -310.0
+offset_right = -458.0
+offset_bottom = -625.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MoveTutorial" type="RichTextLabel" parent="ColorRect/DisplayPanel"]
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect/DisplayPanel"]
 texture_filter = 1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.075
-anchor_top = -3.263
-anchor_right = 1.071
-anchor_bottom = -1.766
-offset_left = -53.1951
-offset_top = 934.33
-offset_right = -799.672
-offset_bottom = 682.875
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -0.207453
-theme_override_colors/default_color = Color(0.152941, 0.160784, 0.219608, 1)
-theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-theme_override_constants/outline_size = 13
-theme_override_constants/line_separation = -16
-theme_override_font_sizes/normal_font_size = 24
-text = "W
-ASD"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ActionTutorial" type="RichTextLabel" parent="ColorRect/DisplayPanel"]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -141.949
-offset_top = 285.0
-offset_right = -585.999
-offset_bottom = 135.499
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0.992157, 0.054902, 0.270588, 1)
-theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-theme_override_constants/outline_size = 36
-theme_override_font_sizes/normal_font_size = 24
-text = "X to Advance"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Controls" type="RichTextLabel" parent="ColorRect/DisplayPanel"]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.075
-anchor_top = -3.263
-anchor_right = 1.071
-anchor_bottom = -1.766
-offset_left = -52.1951
-offset_top = 1165.33
-offset_right = -702.673
-offset_bottom = 913.873
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0.152941, 0.160784, 0.219608, 1)
-theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-theme_override_constants/outline_size = 13
-theme_override_constants/line_separation = -16
-theme_override_font_sizes/normal_font_size = 24
-text = "Z -     undo
-R -  restart"
-tab_size = 1
-horizontal_alignment = 1
-vertical_alignment = 1
+position = Vector2(-105, 429)
+texture = ExtResource("3_vkygq")
 
 [node name="LeftPanel" type="Control" parent="ColorRect"]
 layout_mode = 1

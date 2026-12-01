@@ -45,6 +45,11 @@ func move_player(direction: Vector2i):
 	if player.is_moving or player.is_dead or "goal" in player.get_collected_items():
 		return
 
+	if direction == Vector2i.LEFT:
+		player.scale.x = -1
+	if direction == Vector2i.RIGHT:
+		player.scale.x = 1
+		
 	var target = player.grid_position + direction
 	if board_controller.get_tile_at(target) == null:
 		return

@@ -1,4 +1,3 @@
-
 extends Node
 
 var buttonOff = preload("res://Sprites/buttonOff.png")

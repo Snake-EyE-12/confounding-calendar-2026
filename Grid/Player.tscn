@@ -1,12 +1,143 @@
-[gd_scene load_steps=3 format=3 uid="uid://bn8rn7g273qsg"]
+[gd_scene load_steps=20 format=3 uid="uid://bn8rn7g273qsg"]
 
 [ext_resource type="Script" uid="uid://d1rxl0t120pr1" path="res://Grid/Player.gd" id="1_1d8ta"]
 [ext_resource type="Texture2D" uid="uid://dc6ihgomxhay3" path="res://Sprites/player.png" id="2_1d8ta"]
+[ext_resource type="Texture2D" uid="uid://dt1vy8q07wtdm" path="res://Sprites/playerAnim.png" id="3_ylu70"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c27aa"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvwq2"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hvet"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(34, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhu0o"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(51, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l38bw"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(68, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it2vt"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(85, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0n6u"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(102, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw0s2"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(119, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xjem"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(136, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs836"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(153, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lir33"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(0, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy2r8"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(17, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mt0b"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(34, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uqof"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(51, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opggk"]
+atlas = ExtResource("3_ylu70")
+region = Rect2(68, 17, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yw6hx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1d8ta")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_c27aa")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wvwq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hvet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhu0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l38bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it2vt")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_p0n6u")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_rw0s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xjem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs836")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_lir33")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_hy2r8")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_8mt0b")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_1uqof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opggk")
+}],
+"loop": false,
+"name": &"dying",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1d8ta")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [node name="Player" type="Node2D"]
 script = ExtResource("1_1d8ta")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-position = Vector2(1.90735e-06, 0)
-texture = ExtResource("2_1d8ta")
+sprite_frames = SubResource("SpriteFrames_yw6hx")
+animation = &"dying"
+speed_scale = 2.0
